@@ -39,5 +39,15 @@ public class Main {
         nonSubscriberNoCupon.displayInformation();
 
 
+        // Creating an array of Passengers
+        Passenger[] passengers = {new Subscriber("Omar", "32"), new NonSubscriber("Thamer", "44", true)};
+
+        passengers[0].reserveCar(suburban);
+        passengers[0].displayInformation();
+
+        passengers[1].reserveCar(suburban);
+        passengers[1].displayInformation();
+
+
     }
 }
