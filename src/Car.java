@@ -1,16 +1,16 @@
 public class Car {
     private Route route;
-    private int numberOfPassengers;
+    private int maxNumberOfPassengers;
     private int counter = 0;
 
     public Car() {
     }
 
-    public Car(Route route, int numberOfPassengers) throws IllegalArgumentException{
+    public Car(Route route, int maxNumberOfPassengers) throws IllegalArgumentException{
         this.route = route;
-        if (numberOfPassengers <= 0)
+        if (maxNumberOfPassengers <= 0)
             throw new IllegalArgumentException("Maximum number of passengers must be bigger than zero.");
-        this.numberOfPassengers = numberOfPassengers;
+        this.maxNumberOfPassengers = maxNumberOfPassengers;
     }
 
     public void incrementCounter(){
@@ -25,12 +25,12 @@ public class Car {
         this.route = route;
     }
 
-    public int getNumberOfPassengers() {
-        return numberOfPassengers;
+    public int getMaxNumberOfPassengers() {
+        return maxNumberOfPassengers;
     }
 
-    public void setNumberOfPassengers(int numberOfPassengers) {
-        this.numberOfPassengers = numberOfPassengers;
+    public void setMaxNumberOfPassengers(int maxNumberOfPassengers) {
+        this.maxNumberOfPassengers = maxNumberOfPassengers;
     }
 
     public int getCounter() {

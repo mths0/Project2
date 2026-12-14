@@ -10,7 +10,7 @@ public class NonSubscriber extends Passenger {
     public void reserveCar(Car car) {
         double discount = 0;
 
-        if (car.getNumberOfPassengers() > car.getCounter()) {
+        if (car.getMaxNumberOfPassengers() > car.getCounter()) {
             car.incrementCounter();
             if (hasCupon) {
                 discount = 0.1;
@@ -19,6 +19,7 @@ public class NonSubscriber extends Passenger {
             super.setCar(car);
             getHistory().add(car);
             System.out.println("Your order is approved.");
+            System.out.println("Seat left " + car.getMaxNumberOfPassengers() + "/" + (car.getMaxNumberOfPassengers() - car.getCounter()));
         } else {
             System.out.println("Sorry car is full, try another car.");
         }

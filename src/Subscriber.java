@@ -6,12 +6,13 @@ public class Subscriber extends Passenger {
 
     @Override
     public void reserveCar(Car car) {
-        if (car.getNumberOfPassengers() > car.getCounter()) {
+        if (car.getMaxNumberOfPassengers() > car.getCounter()) {
             car.incrementCounter();
             setCost(getCost() + car.getRoute().getPrice() * 0.5);
             super.setCar(car);
             getHistory().add(car);
             System.out.println("Your order is approved.");
+            System.out.println("Seat left " + car.getMaxNumberOfPassengers() + "/" + (car.getMaxNumberOfPassengers() - car.getCounter()));
         } else {
             System.out.println("Sorry car is full, try another car.");
         }
