@@ -5,7 +5,7 @@ public class Subscriber extends Passenger {
     }
 
     @Override
-    public void reserveCar(Car car) {
+    public void reserveCar(Car car) throws IllegalStateException{
         if (car.getMaxNumberOfPassengers() > car.getCounter()) {
             car.incrementCounter();
             setCost(getCost() + car.getRoute().getPrice() * 0.5);
@@ -14,7 +14,7 @@ public class Subscriber extends Passenger {
             System.out.println("Your order is approved.");
             System.out.println("Seat left " + car.getMaxNumberOfPassengers() + "/" + (car.getMaxNumberOfPassengers() - car.getCounter()));
         } else {
-            System.out.println("Sorry car is full, try another car.");
+            throw new IllegalStateException("Sorry car is full, try another car.");
         }
     }
 

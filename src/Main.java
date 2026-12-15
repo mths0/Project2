@@ -6,11 +6,11 @@ public class Main {
         Route riyadhToMalham = new Route("Riyadh", "Malham", 50);
 
         // Creating Cars
-        Car mustang = new Car(riyadhToAbha, 1);
-        Car elentra = new Car(riyadhToMalham, 4);
-        Car suburban = new Car(riyadhToAbha, 8);
+        Car mustang = new Car("Mustang-21TTU", riyadhToAbha, 1);
+        Car elentra = new Car("Elentra-2321BEW", riyadhToMalham, 4);
+        Car suburban = new Car("Suburban-443TVA", riyadhToAbha, 8);
         try {
-            Car Bicycle = new Car(riyadhToAbha, 0);
+            Car Bicycle = new Car("Bicycle", riyadhToAbha, 0);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
@@ -20,10 +20,14 @@ public class Main {
         NonSubscriber nonSubscriber = new NonSubscriber("Saad", "2", true);
         NonSubscriber nonSubscriberNoCupon = new NonSubscriber("Khalid", "3", false);
 
-        subscriber.reserveCar(elentra);
-        subscriber.reserveCar(mustang);
-        subscriber.reserveCar(mustang);
-        subscriber.reserveCar(suburban);
+        try {
+            subscriber.reserveCar(elentra);
+            subscriber.reserveCar(suburban);
+            subscriber.reserveCar(mustang);
+            subscriber.reserveCar(mustang);
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
         subscriber.displayInformation();
 
         System.out.println();

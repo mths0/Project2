@@ -25,6 +25,7 @@ public abstract class Passenger {
         System.out.println("==Trips History==");
         for (Car car : getHistory()) {
             System.out.println("Trip number "+ counter);
+            System.out.println("Car Code: " + car.getCarCode());
             System.out.println("Form " + car.getRoute().getPickUpAddress());
             System.out.println("To " + car.getRoute().getDestinationAddress());
             System.out.println("Cost before discount " + car.getRoute().getPrice());
